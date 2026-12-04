@@ -1,12 +1,11 @@
-venv/
+# Ignore unnecessary files
+.sf/
 __pycache__/
 *.pyc
-
+venv/
 .env
 
+# Generated application data
 uploads/*
 converted_notes/*
 database/*.db
-
-.DS_Store
-Thumbs.db
