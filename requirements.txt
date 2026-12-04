@@ -1,0 +1,5 @@
+streamlit
+ollama
+pillow
+opencv-python-headless
+pymupdf

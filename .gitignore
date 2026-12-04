@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+
+.env
+
+uploads/*
+converted_notes/*
+database/*.db
+
+.DS_Store
+Thumbs.db

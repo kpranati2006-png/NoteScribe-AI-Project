@@ -1,0 +1,593 @@
+/* ==========================================
+   NOTESCRIBE AI - HIGH VISIBILITY THEME
+   ========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* GLOBAL */
+.stApp {
+    background: #F5F6FA !important;
+    color: #25243A !important;
+    font-family: 'Inter', sans-serif !important;
+}
+
+html, body, [class*="css"] {
+    font-family: 'Inter', sans-serif !important;
+}
+
+#MainMenu, footer, header {
+    visibility: hidden;
+}
+
+.block-container {
+    max-width: 1500px;
+    padding: 2rem 2.5rem 3rem;
+}
+
+/* FORCE TEXT VISIBILITY */
+.stApp p,
+.stApp span,
+.stApp label,
+.stApp li,
+.stApp small,
+.stApp .stMarkdown,
+.stApp .stCaption {
+    color: #37364D;
+}
+
+/* HEADINGS */
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp h4 {
+    color: #211F35 !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.5px;
+}
+
+.stApp h1 {
+    font-size: 32px !important;
+}
+
+.stApp h2 {
+    font-size: 25px !important;
+}
+
+.stApp h3 {
+    font-size: 19px !important;
+}
+
+/* SIDEBAR */
+section[data-testid="stSidebar"] {
+    background: #FFFFFF !important;
+    border-right: 1px solid #E5E5EF;
+}
+
+section[data-testid="stSidebar"] * {
+    color: #343249 !important;
+}
+
+section[data-testid="stSidebar"] h1 {
+    color: #6849C8 !important;
+    font-size: 27px !important;
+    font-weight: 800 !important;
+}
+
+section[data-testid="stSidebar"] hr {
+    border-color: #E8E6F0;
+}
+
+section[data-testid="stSidebar"] .stButton > button {
+    background: #FFFFFF !important;
+    color: #38364F !important;
+    border: 1px solid transparent !important;
+    box-shadow: none !important;
+    text-align: left;
+}
+
+section[data-testid="stSidebar"] .stButton > button:hover {
+    background: #EEE9FF !important;
+    color: #5839B5 !important;
+    border-color: #DCD2FF !important;
+}
+
+/* MAIN BUTTONS */
+.stButton > button {
+    background: #6747C7 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #6747C7 !important;
+    border-radius: 10px !important;
+    padding: 11px 20px !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 12px rgba(103,71,199,0.15);
+    transition: 0.2s ease;
+}
+
+.stButton > button p,
+.stButton > button span {
+    color: #FFFFFF !important;
+}
+
+.stButton > button:hover {
+    background: #5134A9 !important;
+    border-color: #5134A9 !important;
+    transform: translateY(-2px);
+}
+
+/* HERO BANNER */
+.hero {
+    background: linear-gradient(120deg, #49319D, #7352CE, #9479E8);
+    padding: 38px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 24px rgba(73,49,157,0.18);
+}
+
+.hero h1 {
+    color: #FFFFFF !important;
+    font-size: 34px !important;
+    font-weight: 800 !important;
+}
+
+.hero p {
+    color: #FFFFFF !important;
+    font-size: 15px;
+}
+
+/* METRIC CARDS */
+.metric-card {
+    background: #FFFFFF;
+    border: 1px solid #E6E3EF;
+    border-radius: 15px;
+    padding: 24px;
+    min-height: 120px;
+    box-shadow: 0 3px 12px rgba(30,25,70,0.04);
+}
+
+.metric-label {
+    color: #59576E !important;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.metric-value {
+    color: #6243BD !important;
+    font-size: 30px;
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+/* SECTION TITLES */
+.section-title {
+    color: #25233A !important;
+    font-size: 22px;
+    font-weight: 800;
+    margin-top: 28px;
+    margin-bottom: 16px;
+}
+
+/* FILE UPLOADER */
+div[data-testid="stFileUploader"] {
+    background: #FFFFFF !important;
+    border: 2px dashed #9C87DF !important;
+    border-radius: 15px !important;
+    padding: 20px !important;
+}
+
+div[data-testid="stFileUploader"] * {
+    color: #353249 !important;
+}
+
+div[data-testid="stFileUploader"] button {
+    background: #6747C7 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+}
+
+div[data-testid="stFileUploader"] button * {
+    color: #FFFFFF !important;
+}
+
+/* INPUT FIELDS */
+.stTextInput input,
+.stTextArea textarea {
+    background: #FFFFFF !important;
+    color: #25243A !important;
+    -webkit-text-fill-color: #25243A !important;
+    border: 1px solid #D8D5E5 !important;
+    border-radius: 10px !important;
+    font-size: 14px !important;
+}
+
+.stTextInput input::placeholder,
+.stTextArea textarea::placeholder {
+    color: #77758A !important;
+    -webkit-text-fill-color: #77758A !important;
+    opacity: 1 !important;
+}
+
+.stTextInput input:focus,
+.stTextArea textarea:focus {
+    border: 1px solid #7657D5 !important;
+    box-shadow: 0 0 0 3px rgba(103,71,199,0.12) !important;
+}
+
+/* SELECT BOX */
+.stSelectbox [data-baseweb="select"] {
+    background: #FFFFFF !important;
+}
+
+.stSelectbox [data-baseweb="select"] * {
+    color: #25243A !important;
+}
+
+.stSelectbox label,
+.stTextInput label,
+.stTextArea label {
+    color: #343249 !important;
+    font-weight: 700 !important;
+}
+
+/* CONVERSION PREVIEW */
+div[data-testid="stImage"] {
+    background: #FFFFFF;
+    border: 1px solid #E5E2ED;
+    border-radius: 13px;
+    padding: 10px;
+}
+
+/* NOTE CONTAINERS */
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background: #FFFFFF !important;
+    border: 1px solid #E5E2ED !important;
+    border-radius: 14px;
+    padding: 8px;
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"] p,
+div[data-testid="stVerticalBlockBorderWrapper"] span {
+    color: #343249 !important;
+}
+
+/* BADGES */
+.badge {
+    display: inline-block;
+    background: #EAE4FF;
+    color: #5033A6 !important;
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* DOWNLOAD BUTTONS */
+.stDownloadButton > button {
+    background: #FFFFFF !important;
+    color: #5939B1 !important;
+    border: 1px solid #B8A9E8 !important;
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+}
+
+.stDownloadButton > button * {
+    color: #5939B1 !important;
+}
+
+.stDownloadButton > button:hover {
+    background: #EEE9FF !important;
+}
+
+/* ALERTS */
+div[data-testid="stAlert"] {
+    border-radius: 11px;
+}
+
+/* PROGRESS */
+.stProgress > div > div > div {
+    background: #6747C7 !important;
+}
+
+.stProgress > div {
+    background: #E6E0F6 !important;
+}
+
+/* EXPANDERS */
+div[data-testid="stExpander"] {
+    background: #FFFFFF;
+    border: 1px solid #E5E2ED;
+    border-radius: 12px;
+}
+
+div[data-testid="stExpander"] summary,
+div[data-testid="stExpander"] summary p {
+    color: #29273D !important;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #B9A9E8;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #F5F6FA;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .block-container {
+        padding: 1rem;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+
+    .hero h1 {
+        font-size: 26px !important;
+    }
+}
+/* =================================
+   FIX SIDEBAR NAVIGATION VISIBILITY
+================================= */
+
+/* Sidebar background */
+section[data-testid="stSidebar"] {
+    background: #ffffff !important;
+    border-right: 1px solid #e5e7eb !important;
+}
+
+/* Sidebar text */
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] span,
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] div {
+    color: #292641;
+}
+
+/* Navigation buttons */
+section[data-testid="stSidebar"] div[data-testid="stButton"] {
+    width: 100% !important;
+    margin: 8px 0 !important;
+}
+
+section[data-testid="stSidebar"] div[data-testid="stButton"] > button {
+    width: 100% !important;
+    min-height: 48px !important;
+    background: #f4f1ff !important;
+    color: #44318a !important;
+    border: 1px solid #e8e1ff !important;
+    border-radius: 10px !important;
+    text-align: left !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    padding: 10px 16px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Ensure button text is visible */
+section[data-testid="stSidebar"] div[data-testid="stButton"] button p,
+section[data-testid="stSidebar"] div[data-testid="stButton"] button span,
+section[data-testid="stSidebar"] div[data-testid="stButton"] button div {
+    color: #44318a !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Hover effect */
+section[data-testid="stSidebar"] div[data-testid="stButton"] > button:hover {
+    background: #6b4acb !important;
+    border-color: #6b4acb !important;
+    color: #ffffff !important;
+}
+
+/* Hover text */
+section[data-testid="stSidebar"] div[data-testid="stButton"] > button:hover p,
+section[data-testid="stSidebar"] div[data-testid="stButton"] > button:hover span {
+    color: #ffffff !important;
+}
+
+/* Sidebar section headings */
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3,
+section[data-testid="stSidebar"] strong {
+    color: #292641 !important;
+}
+/* =========================================
+   NOTESCRIBE AI - MAIN WORKSPACE VISIBILITY
+========================================= */
+
+/* Main workspace text */
+.stApp,
+.stApp p,
+.stApp label,
+.stApp span,
+.stApp li {
+    color: #292641;
+}
+
+/* Page headings */
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp h4 {
+    color: #292641 !important;
+}
+
+/* File uploader container */
+div[data-testid="stFileUploader"] {
+    background: #ffffff !important;
+    border: 1px dashed #9b83dc !important;
+    border-radius: 14px !important;
+    padding: 14px !important;
+}
+
+/* File uploader drop zone */
+div[data-testid="stFileUploader"] section {
+    background: #ffffff !important;
+}
+
+/* Uploaded filename */
+div[data-testid="stFileUploader"] small,
+div[data-testid="stFileUploader"] span,
+div[data-testid="stFileUploader"] p {
+    color: #292641 !important;
+}
+
+/* Uploaded file information */
+div[data-testid="stFileUploaderFile"] {
+    background: #f1edff !important;
+    border-radius: 8px !important;
+}
+
+div[data-testid="stFileUploaderFile"] * {
+    color: #292641 !important;
+}
+
+/* Success messages */
+div[data-testid="stAlert"][data-baseweb="notification"] {
+    background: #e6f7ed !important;
+    border: 1px solid #a5dfbd !important;
+    border-radius: 10px !important;
+}
+
+div[data-testid="stAlert"][data-baseweb="notification"] p,
+div[data-testid="stAlert"][data-baseweb="notification"] span {
+    color: #17643a !important;
+}
+
+/* Info messages */
+div[data-testid="stAlert"] {
+    border-radius: 10px !important;
+}
+
+div[data-testid="stAlert"] p,
+div[data-testid="stAlert"] span {
+    color: #292641 !important;
+}
+
+/* Processing status containers */
+div[data-testid="stStatusWidget"] {
+    background: #f0ecff !important;
+    border: 1px solid #d8cdfb !important;
+    border-radius: 10px !important;
+}
+
+div[data-testid="stStatusWidget"] * {
+    color: #39305f !important;
+}
+
+/* Progress bar */
+div[data-testid="stProgress"] > div {
+    background: #e6ddff !important;
+    border-radius: 20px !important;
+}
+
+div[data-testid="stProgress"] div[role="progressbar"] {
+    background: #6b4acb !important;
+    border-radius: 20px !important;
+}
+
+/* Primary buttons */
+.stButton > button[kind="primary"] {
+    background: #6b4acb !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 10px !important;
+}
+
+.stButton > button[kind="primary"] p {
+    color: white !important;
+}
+
+/* Secondary buttons */
+.stButton > button {
+    border-radius: 10px !important;
+}
+
+/* Captions and helper text */
+.stCaption,
+div[data-testid="stCaptionContainer"] {
+    color: #65617a !important;
+}
+
+/* Model information badge */
+div[data-testid="stMarkdownContainer"] code {
+    background: #eee8ff !important;
+    color: #5739a1 !important;
+}
+
+/* Text areas */
+.stTextArea textarea {
+    background: #ffffff !important;
+    color: #292641 !important;
+    border: 1px solid #d9d5e5 !important;
+}
+
+/* Input labels */
+.stTextInput label,
+.stTextArea label {
+    color: #292641 !important;
+    font-weight: 600 !important;
+}
+/* =====================================
+   MY NOTES PAGE - VISIBILITY FIX
+===================================== */
+
+/* Fix alert and information boxes */
+div[data-testid="stAlert"],
+div[data-testid="stNotification"],
+.stAlert {
+    background: #ffffff !important;
+    border: 1px solid #ded8ef !important;
+    border-radius: 12px !important;
+    color: #292641 !important;
+}
+
+/* Force readable text inside messages */
+div[data-testid="stAlert"] *,
+div[data-testid="stNotification"] *,
+.stAlert * {
+    color: #292641 !important;
+    opacity: 1 !important;
+}
+
+/* My Notes search field */
+div[data-testid="stTextInput"] input {
+    background: #ffffff !important;
+    color: #292641 !important;
+    border: 1px solid #d8d2e8 !important;
+    border-radius: 10px !important;
+}
+
+/* Search placeholder */
+div[data-testid="stTextInput"] input::placeholder {
+    color: #888399 !important;
+    opacity: 1 !important;
+}
+
+/* My Notes content containers */
+div[data-testid="stVerticalBlock"] > div {
+    color: #292641;
+}
+
+/* Prevent dark empty-state backgrounds */
+div[data-testid="stAlert"],
+div[data-testid="stNotification"] {
+    min-height: auto !important;
+    padding: 14px !important;
+}
+
+/* General readable text */
+.stMarkdown,
+.stMarkdown p,
+.stMarkdown li {
+    color: #292641 !important;
+}
