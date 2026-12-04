@@ -1,11 +1,50 @@
-# Ignore unnecessary files
-.sf/
+# Python cache files
 __pycache__/
-*.pyc
-venv/
-.env
+*.py[cod]
+*.pyo
 
-# Generated application data
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables and API keys
+.env
+.env.*
+!.env.example
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Development tools
+.sf/
+.devcontainer/
+
+# IDE files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python testing
+.pytest_cache/
+.coverage
+
+# Logs
+*.log
+
+# Generated uploads
 uploads/*
+!uploads/.gitkeep
+
+# Generated converted notes
 converted_notes/*
+!converted_notes/.gitkeep
+
+# SQLite database
 database/*.db
+database/*.sqlite
+database/*.sqlite3
