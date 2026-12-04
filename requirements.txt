@@ -3,3 +3,4 @@ ollama
 pillow
 opencv-python-headless
 pymupdf
+google-genai
