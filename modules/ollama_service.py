@@ -1,18 +1,44 @@
 import ollama
 import base64
 import time
+import os
+import streamlit as st
 
 from config import OLLAMA_MODEL, OLLAMA_HOST
 
-client = ollama.Client(
+# Local Ollama client
+ollama_client = ollama.Client(
     host=OLLAMA_HOST,
     timeout=300
 )
 
 
-def check_ollama():
+def get_gemini_key():
+    """Get Gemini API key from Streamlit Secrets or environment."""
+
     try:
-        models = client.list()
+        return st.secrets.get("GEMINI_API_KEY", None)
+    except Exception:
+        return os.getenv("GEMINI_API_KEY")
+
+
+def is_cloud_mode():
+    """Check whether Gemini should be used."""
+
+    return bool(get_gemini_key())
+
+
+def check_ollama():
+    """
+    In cloud mode, verify Gemini configuration.
+    Locally, verify Ollama connection.
+    """
+
+    if is_cloud_mode():
+        return True, ["Gemini API configured successfully"]
+
+    try:
+        models = ollama_client.list()
 
         available_models = [
             model.model for model in models.models
@@ -33,14 +59,11 @@ def extract_notes(image_bytes):
 
     start_time = time.time()
 
-    encoded_image = base64.b64encode(
-        image_bytes
-    ).decode("utf-8")
-
     prompt = """
     Extract the handwritten text from this image.
 
     Requirements:
+
     1. Preserve all readable content.
     2. Create a suitable title.
     3. Organise using Markdown headings.
@@ -55,7 +78,58 @@ def extract_notes(image_bytes):
 
     try:
 
-        response = client.chat(
+        # --------------------------------
+        # CLOUD MODE - GEMINI
+        # --------------------------------
+
+        api_key = get_gemini_key()
+
+        if api_key:
+
+            from google import genai
+            from google.genai import types
+
+            client = genai.Client(
+                api_key=api_key
+            )
+
+            image_part = types.Part.from_bytes(
+                data=image_bytes,
+                mime_type="image/jpeg"
+            )
+
+            response = client.models.generate_content(
+                model="gemini-2.5-flash",
+                contents=[
+                    prompt,
+                    image_part
+                ]
+            )
+
+            if not response.text:
+                raise Exception(
+                    "Gemini returned an empty response."
+                )
+
+            elapsed_time = round(
+                time.time() - start_time, 2
+            )
+
+            print(
+                f"Gemini conversion completed in {elapsed_time} seconds"
+            )
+
+            return response.text
+
+        # --------------------------------
+        # LOCAL MODE - OLLAMA
+        # --------------------------------
+
+        encoded_image = base64.b64encode(
+            image_bytes
+        ).decode("utf-8")
+
+        response = ollama_client.chat(
             model=OLLAMA_MODEL,
 
             messages=[
@@ -80,7 +154,7 @@ def extract_notes(image_bytes):
         )
 
         print(
-            f"Image conversion completed in {elapsed_time} seconds"
+            f"Ollama conversion completed in {elapsed_time} seconds"
         )
 
         return response.message.content
@@ -88,5 +162,5 @@ def extract_notes(image_bytes):
     except Exception as e:
 
         raise Exception(
-            f"Ollama processing failed: {str(e)}"
+            f"AI processing failed: {str(e)}"
         )
