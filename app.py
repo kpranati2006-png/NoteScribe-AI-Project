@@ -5,6 +5,7 @@ import re
 import io
 import base64
 import zipfile
+import html
 
 from config import APP_NAME, APP_TAGLINE, OLLAMA_MODEL
 
@@ -123,6 +124,24 @@ def get_total_notes():
 def create_markdown(content):
 
     return content.encode("utf-8")
+
+
+def show_message(message, kind="info", container=None):
+
+    """Render a readable themed message without changing application logic."""
+
+    allowed_kinds = {"success", "info", "warning", "error", "processing"}
+
+    if kind not in allowed_kinds:
+        kind = "info"
+
+    target = container if container is not None else st
+    safe_message = html.escape(str(message))
+
+    target.markdown(
+        f'<div class="app-message {kind}">{safe_message}</div>',
+        unsafe_allow_html=True
+    )
 
 
 # --------------------------------------------------
@@ -359,8 +378,9 @@ if st.session_state.page == "Dashboard":
 
     else:
 
-        st.info(
-            "No notes converted yet. Upload your first notes to get started!"
+        show_message(
+            "No notes converted yet. Upload your first notes to get started!",
+            "info"
         )
 
 
@@ -401,8 +421,9 @@ elif st.session_state.page == "Convert Notes":
 
     if uploaded_files:
 
-        st.success(
-            f"{len(uploaded_files)} file(s) uploaded successfully."
+        show_message(
+            f"{len(uploaded_files)} file(s) uploaded successfully.",
+            "success"
         )
 
         for file in uploaded_files:
@@ -416,8 +437,9 @@ elif st.session_state.page == "Convert Notes":
 
         if not uploaded_files:
 
-            st.warning(
-                "Please upload at least one image or PDF."
+            show_message(
+                "Please upload at least one image or PDF.",
+                "warning"
             )
 
         else:
@@ -426,10 +448,9 @@ elif st.session_state.page == "Convert Notes":
 
             if not is_available:
 
-                st.error(
-                    "Ollama model not available. "
-                    "Check that Ollama is running and "
-                    "qwen2.5vl:3b is installed."
+                show_message(
+                    "Ollama model not available. Check that Ollama is running and qwen2.5vl:3b is installed.",
+                    "error"
                 )
 
                 st.code(str(model_info))
@@ -475,9 +496,10 @@ elif st.session_state.page == "Convert Notes":
 
                             page_number = page_data["page"]
 
-                            status.info(
-                                f"Processing {uploaded_file.name} "
-                                f"- Page {page_number}"
+                            show_message(
+                                f"Processing {uploaded_file.name} - Page {page_number}",
+                                "processing",
+                                container=status
                             )
 
                             extracted_text = extract_notes(
@@ -523,16 +545,19 @@ elif st.session_state.page == "Convert Notes":
 
                     st.session_state.current_filename = uploaded_files[0].name
 
-                    status.success(
-                        "Notes converted successfully!"
+                    show_message(
+                        "Notes converted successfully!",
+                        "success",
+                        container=status
                     )
 
                     st.balloons()
 
                 except Exception as e:
 
-                    st.error(
-                        f"Conversion failed: {str(e)}"
+                    show_message(
+                        f"Conversion failed: {str(e)}",
+                        "error"
                     )
 
     # ----------------------------------------------
@@ -673,8 +698,9 @@ elif st.session_state.page == "Convert Notes":
 
                 )
 
-                st.success(
-                    "Notes saved successfully!"
+                show_message(
+                    "Notes saved successfully!",
+                    "success"
                 )
 
 
@@ -707,7 +733,7 @@ elif st.session_state.page == "My Notes":
 
     if not filtered_notes:
 
-        st.info("No matching notes found.")
+        show_message("No matching notes found.", "info")
 
     for note in filtered_notes:
 
@@ -804,15 +830,11 @@ elif st.session_state.page == "Settings":
 
     if available:
 
-        st.success(
-            "Ollama is connected successfully."
-        )
+        show_message("Ollama is connected successfully.", "success")
 
     else:
 
-        st.error(
-            "Ollama connection or model verification failed."
-        )
+        show_message("Ollama connection or model verification failed.", "error")
 
         st.code(str(models))
 
@@ -832,7 +854,7 @@ elif st.session_state.page == "Settings":
 
     st.markdown("---")
 
-    st.info(
-        "Your uploaded notes are processed locally "
-        "through your Ollama installation."
+    show_message(
+        "Your uploaded notes are processed locally through your Ollama installation.",
+        "info"
     )
